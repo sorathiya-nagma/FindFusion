@@ -1,0 +1,343 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Contact Finder | FindFusion</title>
+
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/contact-finder.css' %}"
+    >
+
+</head>
+
+
+<body>
+
+
+   <nav class="navbar">
+
+    <div class="nav-container">
+
+
+        <!-- LOGO -->
+
+        <a href=" {% url 'home' %}" class="logo">
+
+            <div class="logo-icon">
+                F
+            </div>
+
+            <span>
+                FindFusion
+            </span>
+
+        </a>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar">
+
+    <div class="nav-container">
+
+        <!-- LOGO -->
+        <a href="{% url 'home' %}" class="logo">
+
+            <div class="logo-icon">
+                F
+            </div>
+
+            <span>
+                FindFusion
+            </span>
+
+        </a>
+
+        <!-- NAVIGATION -->
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}" class="nav-link">
+                Home
+            </a>
+
+            <a href="{% url 'find_items' %}" class="nav-link">
+                Find Items
+            </a>
+
+            <a href="{% url 'report_lost' %}" class="nav-link">
+                Report Lost
+            </a>
+
+            <a href="{% url 'report_found' %}" class="nav-link">
+                Report Found
+            </a>
+
+            <a href="{% url 'how_it_works' %}" class="nav-link">
+                How It Works
+            </a>
+
+            <a href="{% url 'about' %}" class="nav-link">
+                About
+            </a>
+
+            <a href="{% url 'login' %}" class="nav-link">
+                login
+            </a>
+
+            <a href="{% url 'notifications' %}" class="nav-link">
+                🔔
+            </a>
+
+        </div>
+
+        <!-- LOGOUT -->
+        <a href="{% url 'logout' %}" class="logout-btn">
+            Logout
+        </a>
+
+        <!-- MOBILE MENU -->
+         
+
+    </div>
+
+</nav>
+      
+
+
+    <!-- PAGE -->
+
+    <main class="contact-page">
+
+        <div class="container">
+
+
+            <div class="contact-card">
+
+
+                <!-- ICON -->
+
+                <div class="contact-icon">
+
+                    <i class="bi bi-person-lines-fill"></i>
+
+                </div>
+
+
+                <span class="page-label">
+                    FINDER INFORMATION
+                </span>
+
+
+                <h1>
+                    Contact Finder
+                </h1>
+
+
+                <p class="intro">
+                    Contact the person who reported
+                    this item as found.
+                </p>
+
+
+
+                <!-- FOUND ITEM -->
+
+                <div class="item-summary">
+
+                    <span>
+                        Found Item
+                    </span>
+
+                    <strong>
+                        {{ finder.item_name }}
+                    </strong>
+
+                </div>
+
+
+
+                <!-- CONTACT INFORMATION -->
+
+                <div class="contact-info">
+
+
+                    <!-- NAME -->
+
+                    <div class="contact-row">
+
+                        <div class="contact-row-icon">
+
+                            <i class="bi bi-person"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <small>
+                                NAME
+                            </small>
+
+                            <p>
+                                {{ finder.contact_name }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- EMAIL -->
+
+                    <div class="contact-row">
+
+                        <div class="contact-row-icon">
+
+                            <i class="bi bi-envelope"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <small>
+                                EMAIL
+                            </small>
+
+                            <p>
+                                {{ finder.email }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- PHONE -->
+
+                    <div class="contact-row">
+
+                        <div class="contact-row-icon">
+
+                            <i class="bi bi-telephone"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <small>
+                                PHONE
+                            </small>
+
+                            <p>
+                                {{ finder.phone }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ACTIONS -->
+
+                <div class="contact-actions">
+
+
+                    <a
+                        href="mailto:{{ finder.email }}"
+                        class="email-btn"
+                    >
+
+                        <i class="bi bi-envelope"></i>
+
+                        Send Email
+
+                    </a>
+
+
+                    <a
+                        href="tel:{{ finder.phone }}"
+                        class="phone-btn"
+                    >
+
+                        <i class="bi bi-telephone"></i>
+
+                        Call Finder
+
+                    </a>
+
+
+                </div>
+
+
+
+                <!-- BACK -->
+
+                <a
+                    href="{% url 'find_items' %}"
+                    class="back-btn"
+                >
+
+                    <i class="bi bi-arrow-left"></i>
+
+                    Back to Matches
+
+                </a>
+
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container">
+
+            <span>
+                © 2026 FindFusion. All rights reserved.
+            </span>
+
+        </div>
+
+    </footer>
+
+
+</body>
+
+</html>

@@ -1,0 +1,87 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FindFusion - Logout</title>
+
+    <link rel="stylesheet" href="{% static 'css/logout.css' %}">
+
+</head>
+
+<body>
+
+    <main class="logout-container">
+
+        <!-- LOGO -->
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                F
+            </div>
+
+            <span>
+                FindFusion
+            </span>
+
+        </div>
+
+
+        <!-- LOGOUT CARD -->
+
+        <section class="logout-card">
+
+            <div class="logout-icon">
+                ✓
+            </div>
+
+
+            <h1>
+                You’ve Been Logged Out
+            </h1>
+
+
+            <p>
+                Your FindFusion session has ended successfully.
+                Thank you for using our lost-and-found platform.
+            </p>
+
+
+            <div class="button-group">
+
+                <a href="{% url 'login' %}"
+                   class="login-btn">
+                    Login Again
+                </a>
+
+
+                <a href="home.html"
+                   class="home-btn">
+                    Back to Home
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <p class="footer-text">
+            © 2026 FindFusion
+        </p>
+
+    </main>
+
+
+    <script src="{% static 'js/logout.js' %}"></script>
+
+</body>
+
+</html>

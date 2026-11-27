@@ -1,0 +1,886 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FindFusion | About Us</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- FindFusion CSS -->
+    <link rel="stylesheet" href="{% static 'css/about.css' %}">
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar">
+
+    <div class="nav-container">
+
+        <!-- LOGO -->
+        <a href="{% url 'home' %}" class="logo">
+
+            <div class="logo-icon">
+                F
+            </div>
+
+            <span>
+                FindFusion
+            </span>
+
+        </a>
+
+        <!-- NAVIGATION -->
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}" class="nav-link">
+                Home
+            </a>
+
+            <a href="{% url 'find_items' %}" class="nav-link">
+                Find Items
+            </a>
+
+            <a href="{% url 'report_lost' %}" class="nav-link">
+                Report Lost
+            </a>
+
+            <a href="{% url 'report_found' %}" class="nav-link">
+                Report Found
+            </a>
+
+            <a href="{% url 'how_it_works' %}" class="nav-link">
+                How It Works
+            </a>
+
+            <a href="{% url 'about' %}" class="nav-link">
+                About
+            </a>
+
+            <a href="{% url 'login' %}" class="nav-link">
+                login
+            </a>
+
+            <a href="{% url 'notifications' %}" class="nav-link">
+                🔔
+            </a>
+
+        </div>
+
+        <!-- LOGOUT -->
+        <a href="{% url 'logout' %}" class="logout-btn">
+            Logout
+        </a>
+
+        <!-- MOBILE MENU -->
+         
+
+    </div>
+
+</nav>
+
+<!-- =========================================
+     HERO
+========================================= -->
+
+<section class="about-hero">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+
+            <div class="hero-label">
+
+                ABOUT FINDFUSION
+
+            </div>
+
+
+            <h1>
+
+                Making Lost Items
+
+                <span>
+                    Easier to Find.
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                FindFusion is a Multimodal AI-Based
+                Lost-and-Found Matching platform designed
+                to help people reconnect with their
+                lost belongings.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     ABOUT FINDFUSION
+========================================= -->
+
+<section class="about-section">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+
+            <!-- WHAT IS FINDFUSION -->
+
+            <div class="col-lg-6">
+
+                <div class="about-box">
+
+
+                    <div class="about-icon">
+
+                        <i class="bi bi-search"></i>
+
+                    </div>
+
+
+                    <h2>
+
+                        What is
+
+                        <span>
+                            FindFusion?
+                        </span>
+
+                    </h2>
+
+
+                    <p>
+
+                        FindFusion is a Multimodal
+                        AI-Based Lost-and-Found Matching
+                        system designed to make finding
+                        lost items easier and more efficient.
+
+                    </p>
+
+
+                    <p>
+
+                        Users can report lost or found
+                        items by providing details such as
+                        descriptions, images, locations
+                        and dates.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- OUR GOAL -->
+
+            <div class="col-lg-6">
+
+                <div class="about-box">
+
+
+                    <div class="about-icon">
+
+                        <i class="bi bi-bullseye"></i>
+
+                    </div>
+
+
+                    <h2>
+
+                        Our
+
+                        <span>
+                            Goal
+                        </span>
+
+                    </h2>
+
+
+                    <p>
+
+                        Our goal is to simplify the
+                        lost-and-found process by helping
+                        users discover potentially matching
+                        items.
+
+                    </p>
+
+
+                    <p>
+
+                        FindFusion combines multiple types
+                        of information to provide useful
+                        matching results.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     MISSION & VISION
+========================================= -->
+
+<section class="mission-section">
+
+    <div class="container">
+
+
+        <div class="section-heading">
+
+            <div class="section-label">
+                OUR PURPOSE
+            </div>
+
+
+            <h2>
+
+                Mission
+
+                <span>
+                    & Vision
+                </span>
+
+            </h2>
+
+
+            <p>
+
+                Using technology to make the
+                lost-and-found experience simpler.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="row g-4">
+
+
+            <!-- MISSION -->
+
+            <div class="col-lg-6">
+
+                <div class="info-card">
+
+
+                    <div class="info-icon">
+
+                        <i class="bi bi-flag"></i>
+
+                    </div>
+
+
+                    <h3>
+                        Our Mission
+                    </h3>
+
+
+                    <p>
+
+                        To create a simple platform where
+                        users can report lost and found
+                        items and discover potential matches
+                        using intelligent matching techniques.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- VISION -->
+
+            <div class="col-lg-6">
+
+                <div class="info-card">
+
+
+                    <div class="info-icon">
+
+                        <i class="bi bi-eye"></i>
+
+                    </div>
+
+
+                    <h3>
+                        Our Vision
+                    </h3>
+
+
+                    <p>
+
+                        To build a smarter lost-and-found
+                        experience where technology helps
+                        people reconnect with their lost
+                        belongings more efficiently.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     TECHNOLOGY
+========================================= -->
+
+<section class="technology-section">
+
+    <div class="container">
+
+
+        <div class="technology-box">
+
+
+            <div class="section-label">
+                TECHNOLOGY
+            </div>
+
+
+            <h2>
+
+                Built With
+
+                <span>
+                    Modern Technology
+                </span>
+
+            </h2>
+
+
+            <p>
+
+                FindFusion combines web technologies,
+                databases and AI-based matching
+                techniques to create a multimodal
+                lost-and-found system.
+
+            </p>
+
+
+
+            <div class="tech-list">
+
+
+                <div class="tech-item">
+
+                    <i class="bi bi-filetype-html"></i>
+
+                    <span>
+                        HTML
+                    </span>
+
+                </div>
+
+
+                <div class="tech-item">
+
+                    <i class="bi bi-filetype-css"></i>
+
+                    <span>
+                        CSS
+                    </span>
+
+                </div>
+
+
+                <div class="tech-item">
+
+                    <i class="bi bi-filetype-js"></i>
+
+                    <span>
+                        JavaScript
+                    </span>
+
+                </div>
+
+                <div class="tech-item">
+
+                    <i class="bi bi-bootstrap"></i>
+
+                    <span>
+                        Bootstrap
+                    </span>
+
+                </div>
+
+                <div class="tech-item">
+
+                    <i class="bi bi-filetype-py"></i>
+
+                    <span>
+                        Python
+                    </span>
+
+                </div>
+
+
+                <div class="tech-item">
+
+                    <i class="bi bi-cpu"></i>
+
+                    <span>
+                        Artificial Intelligence
+                    </span>
+
+                </div>
+
+
+                <div class="tech-item">
+
+                    <i class="bi bi-robot"></i>
+
+                    <span>
+                        Machine Learning
+                    </span>
+
+                </div>
+
+
+                <div class="tech-item">
+
+                    <i class="bi bi-database"></i>
+
+                    <span>
+                        Database- SQLite
+                    </span>
+
+                </div>
+
+                <div class="tech-item">
+
+                    <i class="bi bi-hdd-rack"></i>
+
+                    <span>
+                        DJango Rest Framework
+                    </span>
+
+                </div>
+
+
+                <div class="tech-item">
+
+                    <i class="bi bi-image"></i>
+
+                    <span>
+                        Image Matching
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     DEVELOPED BY
+========================================= -->
+
+<section class="created-section">
+
+    <div class="container">
+
+
+        <div class="section-heading text-center">
+
+            <div class="section-label">
+                OUR TEAM
+            </div>
+
+
+            <h2>
+
+                Developed
+
+                <span>
+                    By
+                </span>
+
+            </h2>
+
+
+            <p>
+
+                The team behind FindFusion
+
+            </p>
+
+        </div>
+
+
+
+        <div class="row g-3 justify-content-center">
+
+ <!-- NAGMA -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="team-card">
+
+
+                    <div class="team-icon">
+                        SN
+                    </div>
+
+
+                    <h3>
+                        Sorthiya Nagma
+                    </h3>
+
+
+                    <span>
+                        Team Member
+                    </span>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- MAHI -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="team-card">
+
+
+                    <div class="team-icon">
+                        MP
+                    </div>
+
+
+                    <h3>
+                        Pandya Mahi
+                    </h3>
+
+
+                    <span>
+                        Team Member
+                    </span>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- HEMANSHI -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="team-card">
+
+
+                    <div class="team-icon">
+                        GH
+                    </div>
+
+
+                    <h3>
+                        Gurunani Hemanshi
+                    </h3>
+
+
+                    <span>
+                        Team Member
+                    </span>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- NENSHI -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="team-card">
+
+
+                    <div class="team-icon">
+                        RN
+                    </div>
+
+
+                    <h3>
+                        Rathod Nenshi
+                    </h3>
+
+
+                    <span>
+                        Team Member
+                    </span>
+
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="project-name">
+
+            FindFusion
+
+            <span>
+                Multimodal AI-Based Lost-and-Found Matching
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     CTA
+========================================= -->
+
+<section class="cta-section">
+
+    <div class="container">
+
+
+        <div class="cta-box">
+
+
+            <h2>
+
+                Lost Something?
+
+                <span>
+                    Find It With FindFusion.
+                </span>
+
+            </h2>
+
+
+            <p>
+
+                Report a lost item, discover found
+                items and explore potential matches.
+
+            </p>
+
+
+            <a
+                href="{% url 'find_items' %}"
+                class="cta-button">
+
+                Find an Item
+
+            </a>
+
+
+            <a
+                href="{% url 'report_lost' %}"
+                class="cta-button secondary-button">
+
+                Report Lost Item
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer>
+
+    <div class="container">
+
+        <p>
+
+            © 2026
+
+            <span>
+                FindFusion
+            </span>
+
+            | Multimodal AI-Based
+            Lost-and-Found Matching
+
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- Bootstrap JS -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+
+<!-- =========================================
+     PAGE JAVASCRIPT
+========================================= -->
+
+<script>
+
+/* =========================================
+   MISSION / VISION CARD GLOW
+========================================= */
+
+const cards =
+    document.querySelectorAll(".info-card");
+
+
+cards.forEach((card) => {
+
+    card.addEventListener("mousemove", function(event) {
+
+        const rect =
+            card.getBoundingClientRect();
+
+        const x =
+            event.clientX - rect.left;
+
+        const y =
+            event.clientY - rect.top;
+
+        card.style.setProperty(
+            "--mouse-x",
+            x + "px"
+        );
+
+        card.style.setProperty(
+            "--mouse-y",
+            y + "px"
+        );
+
+    });
+
+
+    card.addEventListener("mouseleave", function() {
+
+        card.style.setProperty(
+            "--mouse-x",
+            "-300px"
+        );
+
+        card.style.setProperty(
+            "--mouse-y",
+            "-300px"
+        );
+
+    });
+
+});
+
+
+/* =========================================
+   TEAM CARD CLICK EFFECT
+========================================= */
+
+const members =
+    document.querySelectorAll(".team-card");
+
+
+members.forEach((member) => {
+
+    member.addEventListener("click", function() {
+
+        this.style.transform =
+            "translateY(-5px) scale(0.98)";
+
+        setTimeout(() => {
+
+            this.style.transform = "";
+
+        }, 180);
+
+    });
+
+});
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,509 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FindFusion - Report Lost Item</title>
+
+    <link rel="stylesheet" href="{% static 'css/report-lost.css' %}">
+
+</head>
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar">
+
+    <div class="nav-container">
+
+        <!-- LOGO -->
+        <a href="{% url 'home' %}" class="logo">
+
+            <div class="logo-icon">
+                F
+            </div>
+
+            <span>
+                FindFusion
+            </span>
+
+        </a>
+
+        <!-- NAVIGATION -->
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}" class="nav-link">
+                Home
+            </a>
+
+            <a href="{% url 'find_items' %}" class="nav-link">
+                Find Items
+            </a>
+
+            <a href="{% url 'report_lost' %}" class="nav-link">
+                Report Lost
+            </a>
+
+            <a href="{% url 'report_found' %}" class="nav-link">
+                Report Found
+            </a>
+
+            <a href="{% url 'how_it_works' %}" class="nav-link">
+                How It Works
+            </a>
+
+            <a href="{% url 'about' %}" class="nav-link">
+                About
+            </a>
+
+            <a href="{% url 'login' %}" class="nav-link">
+                login
+            </a>
+
+            <a href="{% url 'notifications' %}" class="nav-link">
+                🔔
+            </a>
+
+        </div>
+
+        <!-- LOGOUT -->
+        <a href="{% url 'logout' %}" class="logout-btn">
+            Logout
+        </a>
+
+         
+
+    </div>
+
+</nav>
+
+
+
+    <!-- =========================
+         PAGE HEADER
+    ========================== -->
+
+    <header class="page-header">
+
+        <div class="header-content">
+
+            <span class="small-title">
+                FINDFUSION
+            </span>
+
+            <h1>
+                Report Your <span>Lost Item.</span>
+            </h1>
+
+            <p>
+                Tell us about your lost item. FindFusion
+                can use your description and image details
+                to help identify potential matches.
+            </p>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <main class="main-container">
+
+
+        <section class="lost-card">
+
+
+            <!-- CARD HEADER -->
+
+            <div class="card-header">
+
+                <span class="step-label">
+                    LOST ITEM DETAILS
+                </span>
+
+                <h2>
+                    What did you lose?
+                </h2>
+
+                <p>
+                    Provide accurate information to improve
+                    your chances of finding your item.
+                </p>
+
+            </div>
+
+
+
+            <form id="lostItemForm">
+                     {% csrf_token %}
+
+                <!-- =========================
+                     LOST ITEM
+                ========================== -->
+
+                <div class="form-group">
+
+                    <label for="lostItem">
+                        Lost Item
+                    </label>
+
+                    <input
+                        type="text"
+                        id="lostItem"
+                        placeholder="e.g. Black leather wallet"
+                    >
+
+                </div>
+
+
+
+                <!-- =========================
+                     DESCRIPTION
+                ========================== -->
+
+                <div class="form-group">
+
+                    <label for="description">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        placeholder="Describe your lost item in detail..."
+                    ></textarea>
+
+                    <small class="helper-text">
+                        Include color, brand, size, material,
+                        marks, or other identifying details.
+                    </small>
+
+                </div>
+                <!-- =========================
+                     LOCATION + DATE
+                ========================== -->
+
+                <div class="form-row">
+
+
+                    <div class="form-group">
+
+                        <label for="location">
+                            Lost Location
+                        </label>
+
+                        <input
+                            type="text"
+                            id="location"
+                            placeholder="Where did you lose it?"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="date">
+                            Lost Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="date"
+                        >
+
+                    </div>
+
+                </div>
+
+<!-- =========================
+                     UPLOAD IMAGE
+                ========================== -->
+                <div class="form-group">
+
+                    <label>
+                        Have an actual image?
+                    </label>
+
+                    <p class="optional-text">
+                        Upload a photo of your lost item
+                        if you have one. This is optional.
+                    </p>
+
+
+                    <div class="upload-box">
+
+                        <input
+                            type="file"
+                            id="itemImage"
+                            accept="image/png,image/jpeg,image/jpg"
+                        >
+
+
+                        <div class="upload-content">
+
+                            <div class="upload-icon">
+                                +
+                            </div>
+
+                            <strong>
+                                Upload Item Image
+                            </strong>
+
+                            <span>
+                                PNG, JPG or JPEG
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="imagePreview"
+                        class="image-preview"
+                    >
+                    </div>
+
+                </div>
+
+
+                <!-- =========================
+                     AI IMAGE
+                ========================== -->
+
+                <div class="ai-image-section">
+
+                    <div class="ai-header">
+
+                        <div>
+
+                            <span class="ai-label">
+                                AI ASSISTED
+                            </span>
+
+                            <h3>
+                                Generate Item Image
+                            </h3>
+
+                        </div>
+
+                        <span class="ai-badge">
+                            AI
+                        </span>
+
+                    </div>
+
+
+                    <p>
+                        Don't have a photo? Generate a
+                        visual representation from your
+                        item description.
+                    </p>
+
+
+                    <button
+                        type="button"
+                        id="generateImageBtn"
+                        class="ai-btn"
+                    >
+
+                        <span>
+                            ✦
+                        </span>
+
+                        Generate Image from Description
+
+                    </button>
+
+
+                    <div
+                        id="aiPreview"
+                        class="ai-preview"
+                    >
+
+                        <div class="ai-placeholder">
+
+                            <span>
+                                ✦
+                            </span>
+
+                            <p>
+                                AI-generated image will
+                                appear here
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                
+                
+                <!-- =========================
+                     CONTACT DETAILS
+                ========================== -->
+
+                <div class="contact-title">
+
+                    <h3>
+                        Contact Information
+                    </h3>
+
+                    <p>
+                        This information can be used to
+                        contact you about a potential match.
+                    </p>
+
+                </div>
+
+
+
+                <!-- NAME -->
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your name"
+                    >
+
+                </div>
+
+
+
+                <!-- PHONE + EMAIL -->
+
+                <div class="form-row">
+
+
+                    <div class="form-group">
+
+                        <label for="phone">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="Enter phone number"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter email address"
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- MESSAGE -->
+
+                <div
+                    id="message"
+                    class="message">
+                </div>
+
+
+
+                <!-- SUBMIT -->
+
+                <button
+                    type="submit"
+                    class="report-btn"
+                >
+
+                    Report Lost Item
+
+                </button>
+
+
+                <p class="privacy-note">
+
+                    Your information will be used to help
+                    process your lost-item report.
+
+                </p>
+
+
+            </form>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <div class="footer-container">
+
+            <div class="footer-logo">
+
+                <div class="logo-icon">
+                    F
+                </div>
+
+                <span>
+                    FindFusion
+                </span>
+
+            </div>
+
+
+            <p>
+                Multimodal AI-Based Lost-and-Found Matching
+            </p>
+
+
+            <span>
+                © 2026 FindFusion
+            </span>
+
+        </div>
+
+    </footer>
+
+
+
+    <script src="{% static 'js/report-lost.js' %}"></script>
+
+</body>
+
+</html>

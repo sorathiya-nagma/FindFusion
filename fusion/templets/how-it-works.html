@@ -1,0 +1,897 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FindFusion | How It Works</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/how-it-works.css' %}">
+
+</head>
+
+
+<body>
+
+
+ 
+
+ 
+        
+ <!-- =========================
+         NAVBAR
+    ========================== -->
+
+     <nav class="navbar">
+
+    <div class="nav-container">
+
+
+        <!-- LOGO -->
+
+        <a href="{% url 'home' %}" class="logo">
+
+            <div class="logo-icon">
+                F
+            </div>
+
+            <span>
+                FindFusion
+            </span>
+
+        </a>
+
+
+        <!-- NAVIGATION -->
+
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}" class="nav-link">
+                Home
+            </a>
+
+            <a href="{% url 'find_items' %}" class="nav-link">
+                Find Items
+            </a>
+
+            <a href="{% url 'report_lost' %}" class="nav-link">
+                Report Lost
+            </a>
+
+            <a href="{% url 'report_found' %}" class="nav-link">
+                Report Found
+            </a>
+
+            <a href="{% url 'how_it_works' %}" class="nav-link">
+                How It Works
+            </a>
+
+            <a href="{% url 'about' %}" class="nav-link">
+                About
+            </a>
+            <a href="{% url 'login' %}" class="nav-link">
+                login
+            </a>
+             <a href="{% url 'notifications' %}" class="nav-link">
+                🔔
+            </a>
+              
+
+        </div>
+
+
+        <!-- LOGOUT -->
+
+        <a href="{% url 'logout' %}" class="logout-btn">
+            Logout
+        </a>
+
+
+         
+
+    </div>
+
+</nav>
+        <!-- LOGOUT -->
+
+        
+
+
+        <!-- MOBILE MENU -->
+
+         
+
+   
+
+
+
+<!-- =========================================
+     HERO
+========================================= -->
+
+<section class="works-hero">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <div class="hero-label">
+                HOW FINDFUSION WORKS
+            </div>
+
+
+            <h1>
+
+                Find It.
+
+                <span>
+                    Match It. Reunite.
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                FindFusion makes the lost-and-found
+                process simple by combining item details,
+                images, location and intelligent matching.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     MAIN STEPS
+========================================= -->
+
+<section class="steps-section">
+
+    <div class="container">
+
+
+        <div class="section-heading text-center">
+
+            <div class="section-label">
+                SIMPLE PROCESS
+            </div>
+
+
+            <h2>
+
+                How
+
+                <span>
+                    FindFusion Works
+                </span>
+
+            </h2>
+
+
+            <p>
+
+                Follow a few simple steps to find or
+                report an item.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="steps-wrapper">
+
+
+            <!-- STEP 1 -->
+
+            <div class="step-card">
+
+                <div class="step-number">
+                    01
+                </div>
+
+
+                <div class="step-icon">
+
+                    <i class="bi bi-person-plus"></i>
+
+                </div>
+
+
+                <h3>
+                    Create an Account
+                </h3>
+
+
+                <p>
+
+                    Register on FindFusion using your
+                    name, email and password.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- STEP 2 -->
+
+            <div class="step-card">
+
+                <div class="step-number">
+                    02
+                </div>
+
+
+                <div class="step-icon">
+
+                    <i class="bi bi-file-earmark-plus"></i>
+
+                </div>
+
+
+                <h3>
+                    Report or Search
+                </h3>
+
+
+                <p>
+
+                    Report a lost or found item, or search
+                    through available found items.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- STEP 3 -->
+
+            <div class="step-card">
+
+                <div class="step-number">
+                    03
+                </div>
+
+
+                <div class="step-icon">
+
+                    <i class="bi bi-image"></i>
+
+                </div>
+
+
+                <h3>
+                    Add Item Details
+                </h3>
+
+
+                <p>
+
+                    Add an image, description, location,
+                    date and other useful information.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- STEP 4 -->
+
+            <div class="step-card">
+
+                <div class="step-number">
+                    04
+                </div>
+
+
+                <div class="step-icon">
+
+                    <i class="bi bi-cpu"></i>
+
+                </div>
+
+
+                <h3>
+                    AI Matching
+                </h3>
+
+
+                <p>
+
+                    FindFusion analyzes multiple item
+                    details to identify potential matches.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- STEP 5 -->
+
+            <div class="step-card">
+
+                <div class="step-number">
+                    05
+                </div>
+
+
+                <div class="step-icon">
+
+                    <i class="bi bi-stars"></i>
+
+                </div>
+
+
+                <h3>
+                    View Matches
+                </h3>
+
+
+                <p>
+
+                    Review possible matches and compare
+                    the available item information.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- STEP 6 -->
+
+            <div class="step-card">
+
+                <div class="step-number">
+                    06
+                </div>
+
+
+                <div class="step-icon">
+
+                    <i class="bi bi-check-circle"></i>
+
+                </div>
+
+
+                <h3>
+                    Reconnect
+                </h3>
+
+
+                <p>
+
+                    Contact the relevant person and work
+                    toward recovering the lost item.
+
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     AI MATCHING
+========================================= -->
+
+<section class="matching-section">
+
+    <div class="container">
+
+
+        <div class="matching-box">
+
+
+            <div class="matching-content">
+
+
+                <div class="section-label">
+                    MULTIMODAL MATCHING
+                </div>
+
+
+                <h2>
+
+                    How Does
+
+                    <span>
+                        AI Matching Work?
+                    </span>
+
+                </h2>
+
+
+                <p>
+
+                    FindFusion can use multiple types of
+                    information instead of relying on only
+                    one detail.
+
+                </p>
+
+
+                <div class="matching-list">
+
+
+                    <div class="matching-item">
+
+                        <div class="matching-icon">
+
+                            <i class="bi bi-image"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Image
+                            </strong>
+
+                            <p>
+                                Compare visual characteristics
+                                of items.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="matching-item">
+
+                        <div class="matching-icon">
+
+                            <i class="bi bi-chat-left-text"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Description
+                            </strong>
+
+                            <p>
+                                Analyze words and item details.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="matching-item">
+
+                        <div class="matching-icon">
+
+                            <i class="bi bi-geo-alt"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Location
+                            </strong>
+
+                            <p>
+                                Consider where the item was
+                                lost or found.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="matching-item">
+
+                        <div class="matching-icon">
+
+                            <i class="bi bi-calendar3"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Date
+                            </strong>
+
+                            <p>
+                                Compare the reported dates.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <div class="matching-visual">
+
+
+                <div class="ai-circle">
+
+                    <i class="bi bi-cpu"></i>
+
+                    <span>
+                        AI
+                    </span>
+
+                </div>
+
+
+                <div class="orbit orbit-one"></div>
+
+                <div class="orbit orbit-two"></div>
+
+                <div class="orbit orbit-three"></div>
+
+
+                <div class="floating-icon image-icon">
+
+                    <i class="bi bi-image"></i>
+
+                </div>
+
+
+                <div class="floating-icon location-icon">
+
+                    <i class="bi bi-geo-alt"></i>
+
+                </div>
+
+
+                <div class="floating-icon text-icon">
+
+                    <i class="bi bi-chat-left-text"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     LOST ITEM FLOW
+========================================= -->
+
+<section class="flow-section">
+
+    <div class="container">
+
+
+        <div class="section-heading text-center">
+
+            <div class="section-label">
+                LOST ITEM FLOW
+            </div>
+
+
+            <h2>
+
+                From Lost
+
+                <span>
+                    To Found
+                </span>
+
+            </h2>
+
+        </div>
+
+
+
+        <div class="flow">
+
+
+            <div class="flow-item">
+
+                <div class="flow-icon">
+
+                    <i class="bi bi-exclamation-circle"></i>
+
+                </div>
+
+                <span>
+                    Lost Item
+                </span>
+
+            </div>
+
+
+            <div class="flow-line"></div>
+
+
+            <div class="flow-item">
+
+                <div class="flow-icon">
+
+                    <i class="bi bi-file-earmark-text"></i>
+
+                </div>
+
+                <span>
+                    Report
+                </span>
+
+            </div>
+
+
+            <div class="flow-line"></div>
+
+
+            <div class="flow-item">
+
+                <div class="flow-icon">
+
+                    <i class="bi bi-cpu"></i>
+
+                </div>
+
+                <span>
+                    AI Matching
+                </span>
+
+            </div>
+
+
+            <div class="flow-line"></div>
+
+
+            <div class="flow-item">
+
+                <div class="flow-icon">
+
+                    <i class="bi bi-search"></i>
+
+                </div>
+
+                <span>
+                    Potential Match
+                </span>
+
+            </div>
+
+
+            <div class="flow-line"></div>
+
+
+            <div class="flow-item">
+
+                <div class="flow-icon">
+
+                    <i class="bi bi-check-lg"></i>
+
+                </div>
+
+                <span>
+                    Reconnected
+                </span>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     CTA
+========================================= -->
+
+<section class="cta-section">
+
+    <div class="container">
+
+
+        <div class="cta-box">
+
+
+            <h2>
+
+                Ready to Find Your
+
+                <span>
+                    Lost Item?
+                </span>
+
+            </h2>
+
+
+            <p>
+
+                Start searching for potential matches
+                or report your lost item today.
+
+            </p>
+
+
+            <a
+                href="{% url 'find_items' %}"
+                class="cta-button">
+
+                <i class="bi bi-search"></i>
+
+                Find an Item
+
+            </a>
+
+
+            <a
+                href="{% url 'report_lost' %}"
+                class="cta-button secondary-button">
+
+                <i class="bi bi-plus-lg"></i>
+
+                Report Lost Item
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer>
+
+    <div class="container">
+
+        <p>
+
+            © 2026
+
+            <span>
+                FindFusion
+            </span>
+
+            | Multimodal AI-Based
+            Lost-and-Found Matching
+
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- Bootstrap JS -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+
+<!-- =========================================
+     PAGE JS
+========================================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+    /* STEP CARD ANIMATION */
+
+    const cards =
+        document.querySelectorAll(".step-card");
+
+
+    const observer =
+        new IntersectionObserver(
+            function (entries) {
+
+                entries.forEach(function (entry) {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add(
+                            "show"
+                        );
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.15
+            }
+        );
+
+
+    cards.forEach(function (card) {
+
+        observer.observe(card);
+
+    });
+
+
+
+    /* STEP CARD CLICK */
+
+    cards.forEach(function (card) {
+
+        card.addEventListener(
+            "click",
+            function () {
+
+                this.classList.toggle(
+                    "active-card"
+                );
+
+            }
+        );
+
+    });
+
+
+});
+
+</script>
+
+
+</body>
+
+</html>

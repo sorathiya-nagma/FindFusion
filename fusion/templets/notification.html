@@ -1,0 +1,230 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FindFusion | Notifications</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/notification.css' %}">
+
+</head>
+
+<body>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar">
+
+    <div class="nav-container">
+
+        <!-- LOGO -->
+        <a href="{% url 'home' %}" class="logo">
+
+            <div class="logo-icon">
+                F
+            </div>
+
+            <span>
+                FindFusion
+            </span>
+
+        </a>
+
+        <!-- NAVIGATION -->
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}" class="nav-link">
+                Home
+            </a>
+
+            <a href="{% url 'find_items' %}" class="nav-link">
+                Find Items
+            </a>
+
+            <a href="{% url 'report_lost' %}" class="nav-link">
+                Report Lost
+            </a>
+
+            <a href="{% url 'report_found' %}" class="nav-link">
+                Report Found
+            </a>
+
+            <a href="{% url 'how_it_works' %}" class="nav-link">
+                How It Works
+            </a>
+
+            <a href="{% url 'about' %}" class="nav-link">
+                About
+            </a>
+
+            <a href="{% url 'login' %}" class="nav-link">
+                login
+            </a>
+
+            <a href="{% url 'notifications' %}" class="nav-link">
+                🔔
+            </a>
+
+        </div>
+
+        <!-- LOGOUT -->
+        <a href="{% url 'logout' %}" class="logout-btn">
+            Logout
+        </a>
+
+        <!-- MOBILE MENU -->
+         
+
+    </div>
+
+</nav>
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <main class="notification-container">
+
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+
+            <div>
+
+                <h1>
+                    Notifications
+                </h1>
+
+                <p>
+                    Stay updated about your lost and found items.
+                </p>
+
+            </div>
+
+
+            <div class="header-buttons">
+
+                <button id="markAllBtn">
+                    Mark All as Read
+                </button>
+
+                <button id="clearAllBtn">
+                    Clear All
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             NOTIFICATIONS
+        ========================== -->
+
+        <section class="notification-list"
+                 id="notificationList">
+
+            {% if notifications %}
+
+                {% for notification in notifications %}
+
+                    <div class="notification-card
+                        {% if not notification.is_read %}
+                            unread
+                        {% endif %}">
+
+                        <div class="notification-icon">
+                            🔔
+                        </div>
+
+
+                        <div class="notification-content">
+
+                            <h3>
+                                Possible Match Found
+                            </h3>
+
+                            <p>
+                                {{ notification.message }}
+                            </p>
+
+                            <small>
+                                {{ notification.created_at|date:"d M Y, h:i A" }}
+                            </small>
+
+                        </div>
+
+
+                        <div class="notification-score">
+
+                            {{ notification.match_score }}%
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <!-- EMPTY STATE -->
+
+                <section class="empty-state"
+                         id="emptyState">
+
+                    <div class="empty-icon">
+                        🔔
+                    </div>
+
+                    <h2>
+                        No Notifications
+                    </h2>
+
+                    <p>
+                        You're all caught up!
+                    </p>
+
+                    <small>
+                        New notifications will appear here.
+                    </small>
+
+                </section>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <p>
+            © 2026 FindFusion — Multimodal AI-Based
+            Lost-and-Found Matching
+        </p>
+
+    </footer>
+
+
+    <script src="{% static 'js/notification.js' %}">
+    </script>
+
+</body>
+
+</html>

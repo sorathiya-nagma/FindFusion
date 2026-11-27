@@ -1,0 +1,291 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FindFusion - Login</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+
+</head>
+
+<body>
+
+    <main class="login-container">
+
+
+        <!-- =========================
+             LEFT BRAND SECTION
+        ========================== -->
+
+        <section class="brand-section">
+
+            <div class="logo">
+
+                <div class="logo-icon">
+                    F
+                </div>
+
+                <h1>
+                    FindFusion
+                </h1>
+
+            </div>
+
+
+            <div class="brand-content">
+
+                <h2>
+                    Welcome
+                    <span>Back.</span>
+                </h2>
+
+
+                <p>
+                    Sign in to continue using FindFusion
+                    and discover potential matches for your
+                    lost or found items.
+                </p>
+
+
+                <div class="feature-list">
+
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+                            ✓
+                        </div>
+
+                        <span>
+                            Find lost and found items
+                        </span>
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+                            ⌕
+                        </div>
+
+                        <span>
+                            Smart multimodal matching
+                        </span>
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+                            ◆
+                        </div>
+
+                        <span>
+                            Simple and secure experience
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             LOGIN SECTION
+        ========================== -->
+
+        <section class="form-section">
+
+
+            <div class="form-header">
+
+                <h2>
+                    Welcome Back
+                </h2>
+
+                <p>
+                    Login to your FindFusion account.
+                </p>
+
+            </div>
+
+
+
+            <!-- Error / Success Message -->
+
+             {% if messages %}
+    <div id="message" class="message error">
+        {% for message in messages %}
+            {{ message }}
+        {% endfor %}
+    </div>
+{% else %}
+    <div id="message" class="message"></div>
+{% endif %}
+
+
+
+            <!-- =========================
+                 LOGIN FORM
+            ========================== -->
+
+            <form
+                id="loginForm"
+                method="POST"
+                action="{% url 'login' %}"
+            >
+
+                {% csrf_token %}
+
+
+                <!-- USERNAME -->
+
+                <div class="form-group">
+
+                    <label for="username">
+                        email
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your email"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+
+                    <div class="password-label">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+
+                        <a href="{% url 'forgot-password' %}">
+                            Forgot Password?
+                        </a>
+
+                    </div>
+
+
+
+                    <div class="input-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="passwordToggle"
+                        >
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- REMEMBER ME -->
+
+                <div class="remember">
+
+                    <label>
+
+                        <input
+                            type="checkbox"
+                            id="remember"
+                            name="remember"
+                        >
+
+                        <span>
+                            Remember me
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="submit"
+                    class="login-btn"
+                >
+                    Login
+                </button>
+
+
+            </form>
+
+
+
+            <!-- =========================
+                 REGISTER LINK
+            ========================== -->
+
+            <div class="register-text">
+
+                Don't have an account?
+
+                <a href="{% url 'register' %}">
+                    Create Account
+                </a>
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- JavaScript -->
+
+    <script src="{% static 'js/login.js' %}"></script>
+
+</body>
+
+</html>

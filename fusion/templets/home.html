@@ -1,0 +1,663 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FindFusion - Find Lost Items Faster</title>
+
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+
+</head>
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar">
+
+    <div class="nav-container">
+
+
+        <!-- LOGO -->
+
+        <a href="home.html" class="logo">
+
+            <div class="logo-icon">
+                F
+            </div>
+
+            <span>
+                FindFusion
+            </span>
+
+        </a>
+
+
+        <!-- NAVIGATION -->
+
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}" class="nav-link">
+                Home
+            </a>
+
+            <a href="{% url 'find_items' %}" class="nav-link">
+                Find Items
+            </a>
+
+            <a href="{% url 'report_lost' %}" class="nav-link">
+                Report Lost
+            </a>
+
+            <a href="{% url 'report_found' %}" class="nav-link">
+                Report Found
+            </a>
+
+            <a href="{% url 'how_it_works' %}" class="nav-link">
+                How It Works
+            </a>
+
+            <a href="{% url 'about' %}" class="nav-link">
+                About
+            </a>
+            <a href="{% url 'login' %}" class="nav-link">
+                login
+            </a>
+             <a href="{% url 'notifications' %}" class="nav-link">
+                🔔
+            </a>
+
+        </div>
+
+
+        <!-- LOGOUT -->
+
+        <a href="{% url 'logout' %}" class="logout-btn">
+            Logout
+        </a>
+
+
+        <!-- MOBILE MENU -->
+
+        <button class="menu-btn" id="menuBtn">
+            ☰
+        </button>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================
+     HERO SECTION
+========================= -->
+
+<section class="hero">
+
+    <!-- Animated background -->
+
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+
+
+    <div class="hero-container">
+
+
+        <!-- HERO TEXT -->
+
+        <div class="hero-content reveal">
+
+
+            <div class="badge">
+
+                <span class="badge-dot"></span>
+
+                AI-Powered Lost & Found
+
+            </div>
+
+
+            <h1>
+
+                Lost Something?
+
+                <span>
+                    Find It Faster.
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                FindFusion uses multimodal AI to match
+                lost and found items using images, text,
+                location, and other item details.
+
+            </p>
+
+
+            <!-- BUTTONS -->
+
+            <div class="hero-buttons">
+
+                <a href="{% url 'find_items' %}" class="primary-btn">
+
+                    <span>⌕</span>
+
+                    Find My Item
+
+                </a>
+
+
+                <a href="{% url 'report_found' %}" class="secondary-btn">
+
+                    <span>＋</span>
+
+                    Report Found Item
+
+                </a>
+
+            </div>
+
+
+            <!-- SEARCH -->
+
+            <div class="search-box">
+
+                <span class="search-icon">
+                    ⌕
+                </span>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search for your lost item..."
+                >
+
+                <button id="searchBtn">
+                    Search
+                </button>
+
+            </div>
+
+ 
+
+
+        </div>
+
+
+
+        <!-- HERO VISUAL -->
+
+        <div class="hero-visual reveal">
+
+
+            <div class="ai-card">
+
+
+                <div class="ai-header">
+
+                    <div class="ai-status">
+
+                        <span class="status-dot"></span>
+
+                        AI Matching
+
+                    </div>
+
+                    <span class="ai-percent">
+                        94%
+                    </span>
+
+                </div>
+
+
+                <div class="item-preview">
+
+
+                    <div class="item-icon">
+                        🎒
+                    </div>
+
+
+                    <div class="item-info">
+
+                        <h3>
+                            Lost Backpack
+                        </h3>
+
+                        <p>
+                            Black • College Campus
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="match-line">
+
+                    <span></span>
+
+                    <div>
+                        Potential Match Found
+                    </div>
+
+                    <span></span>
+
+                </div>
+
+
+                <div class="match-card">
+
+                    <div class="match-icon">
+                        🎒
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            Black Backpack
+                        </strong>
+
+                        <p>
+                            Found 1.2 km away
+                        </p>
+
+                    </div>
+
+
+                    <div class="match-score">
+                        94%
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- Floating cards -->
+
+            <div class="floating-card floating-one">
+
+                <span>
+                    ✓
+                </span>
+
+                Smart Match
+
+            </div>
+
+
+            <div class="floating-card floating-two">
+
+                <span>
+                    ◆
+                </span>
+
+                Multimodal AI
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     QUICK ACTIONS
+========================= -->
+
+<section class="actions-section">
+
+    <div class="section-container">
+
+
+        <div class="section-heading reveal">
+
+            <span>
+                QUICK ACTIONS
+            </span>
+
+            <h2>
+                What do you need?
+            </h2>
+
+            <p>
+                Choose an action and let FindFusion
+                help you find what you're looking for.
+            </p>
+
+        </div>
+
+
+        <div class="action-grid">
+
+
+            <!-- FIND -->
+
+            <a href="find-item.html" class="action-card reveal">
+
+                <div class="card-icon">
+                    ⌕
+                </div>
+
+                <h3>
+                    Find an Item
+                </h3>
+
+                <p>
+                    Search through reported found items
+                    and discover potential matches.
+                </p>
+
+                <span class="card-link">
+                    Start Searching →
+                </span>
+
+            </a>
+
+
+            <!-- LOST -->
+
+            <a href="#" class="action-card reveal">
+
+                <div class="card-icon">
+                    !
+                </div>
+
+                <h3>
+                    Report Lost
+                </h3>
+
+                <p>
+                    Tell us about your lost item and
+                    let AI search for possible matches.
+                </p>
+
+                <span class="card-link">
+                    Report Lost Item →
+                </span>
+
+            </a>
+
+
+            <!-- FOUND -->
+
+            <a href="#" class="action-card reveal">
+
+                <div class="card-icon">
+                    +
+                </div>
+
+                <h3>
+                    Report Found
+                </h3>
+
+                <p>
+                    Found someone's item? Report it
+                    and help reunite it with its owner.
+                </p>
+
+                <span class="card-link">
+                    Report Found Item →
+                </span>
+
+            </a>
+
+
+            <!-- AI -->
+
+            <a href="#" class="action-card reveal">
+
+                <div class="card-icon ai-icon">
+                    AI
+                </div>
+
+                <h3>
+                    AI Matching
+                </h3>
+
+                <p>
+                    FindFusion compares images, text,
+                    location and item details intelligently.
+                </p>
+
+                <span class="card-link">
+                    Learn About AI →
+                </span>
+
+            </a>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     HOW IT WORKS
+========================= -->
+
+<section
+    class="how-section"
+    id="how-it-works">
+
+    <div class="section-container">
+
+
+        <div class="section-heading reveal">
+
+            <span>
+                HOW IT WORKS
+            </span>
+
+            <h2>
+                From Lost to Found.
+            </h2>
+
+            <p>
+                A simple process powered by intelligent
+                matching.
+            </p>
+
+        </div>
+
+
+        <div class="steps">
+
+
+            <div class="step reveal">
+
+                <div class="step-number">
+                    01
+                </div>
+
+                <h3>
+                    Report
+                </h3>
+
+                <p>
+                    Add details, images and location
+                    of your lost or found item.
+                </p>
+
+            </div>
+
+
+            <div class="step-line"></div>
+
+
+            <div class="step reveal">
+
+                <div class="step-number">
+                    02
+                </div>
+
+                <h3>
+                    Analyze
+                </h3>
+
+                <p>
+                    FindFusion analyzes multiple
+                    details using AI.
+                </p>
+
+            </div>
+
+
+            <div class="step-line"></div>
+
+
+            <div class="step reveal">
+
+                <div class="step-number">
+                    03
+                </div>
+
+                <h3>
+                    Match
+                </h3>
+
+                <p>
+                    The system finds potential matches
+                    from reported items.
+                </p>
+
+            </div>
+
+
+            <div class="step-line"></div>
+
+
+            <div class="step reveal">
+
+                <div class="step-number">
+                    04
+                </div>
+
+                <h3>
+                    Reunite
+                </h3>
+
+                <p>
+                    Connect with the person who
+                    reported the matching item.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section
+    class="about-section"
+    id="about">
+
+    <div class="about-container reveal">
+
+
+        <div>
+
+            <span class="about-label">
+                ABOUT FINDFUSION
+            </span>
+
+            <h2>
+                Making lost and found
+                <span>smarter.</span>
+            </h2>
+
+        </div>
+
+
+        <p>
+
+            FindFusion is a multimodal AI-based
+            lost-and-found matching platform designed
+            to make item recovery faster and easier.
+
+            Instead of relying only on keywords,
+            FindFusion can consider multiple types
+            of information to identify potential matches.
+
+        </p>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <div class="footer-container">
+
+        <div class="footer-logo">
+
+            <div class="logo-icon">
+                F
+            </div>
+
+            <span>
+                FindFusion
+            </span>
+
+        </div>
+
+
+        <p>
+            Multimodal AI-Based Lost-and-Found Matching
+        </p>
+
+
+        <span class="copyright">
+            © 2026 FindFusion
+        </span>
+
+    </div>
+
+</footer>
+
+
+
+<script src="{% static 'js/home.js' %}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,577 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FindFusion | Report Found Item</title>
+
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+
+    <!-- Report Found CSS -->
+    <link
+        rel="stylesheet"
+        href="{% static 'css/report-found.css' %}">
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar">
+
+    <div class="nav-container">
+
+        <!-- LOGO -->
+        <a href="{% url 'home' %}" class="logo">
+
+            <div class="logo-icon">
+                F
+            </div>
+
+            <span>
+                FindFusion
+            </span>
+
+        </a>
+
+        <!-- NAVIGATION -->
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}" class="nav-link">
+                Home
+            </a>
+
+            <a href="{% url 'find_items' %}" class="nav-link">
+                Find Items
+            </a>
+
+            <a href="{% url 'report_lost' %}" class="nav-link">
+                Report Lost
+            </a>
+
+            <a href="{% url 'report_found' %}" class="nav-link">
+                Report Found
+            </a>
+
+            <a href="{% url 'how_it_works' %}" class="nav-link">
+                How It Works
+            </a>
+
+            <a href="{% url 'about' %}" class="nav-link">
+                About
+            </a>
+
+            <a href="{% url 'login' %}" class="nav-link">
+                login
+            </a>
+
+            <a href="{% url 'notifications' %}" class="nav-link">
+                🔔
+            </a>
+
+        </div>
+
+        <!-- LOGOUT -->
+        <a href="{% url 'logout' %}" class="logout-btn">
+            Logout
+        </a>
+
+        <!-- MOBILE MENU -->
+         
+    </div>
+
+</nav>
+
+<!-- =========================================
+     PAGE HEADER
+========================================= -->
+
+<section class="page-header">
+
+    <div class="container">
+
+        <div class="header-content">
+
+
+            <div class="section-label">
+                FINDFUSION
+            </div>
+
+
+            <h1>
+
+                Report Your
+                <span>Found Item.</span>
+
+            </h1>
+
+
+            <p>
+
+                Found something that doesn't belong to you?
+                Report it on FindFusion and help reconnect
+                it with its owner.
+
+            </p>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     REPORT FORM
+========================================= -->
+
+<section class="report-section">
+
+    <div class="container">
+
+        <div class="report-card">
+
+
+            <!-- CARD HEADER -->
+
+            <div class="card-header">
+
+
+                <span class="card-label">
+                    FOUND ITEM DETAILS
+                </span>
+
+
+                <h2>
+                    What did you find?
+                </h2>
+
+
+                <p>
+                    Provide accurate details so the owner
+                    can identify their item.
+                </p>
+
+
+            </div>
+
+
+
+            <!-- FORM -->
+
+            <form
+                id="foundItemForm"
+                method="POST"
+                enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+
+
+                <!-- MESSAGE -->
+
+                <div
+                    id="formMessage"
+                    class="message">
+                </div>
+
+
+
+                <!-- ITEM NAME -->
+
+                <div class="form-group">
+
+                    <label for="itemName">
+                        Found Item
+                    </label>
+
+
+                    <input
+                        type="text"
+                        id="itemName"
+                        name="item_name"
+                        placeholder="e.g. Black leather wallet"
+                        required>
+
+                </div>
+
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="form-group">
+
+                    <label for="description">
+                        Description
+                    </label>
+
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        placeholder="Describe the found item..."
+                        required></textarea>
+
+                </div>
+
+
+
+                <!-- CATEGORY + COLOR -->
+
+                <div class="form-row">
+
+
+                    <div class="form-group">
+
+                        <label for="category">
+                            Category
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="category"
+                            name="category"
+                            placeholder="e.g. Wallet, Mobile, Bag">
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label for="color">
+                            Color
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="color"
+                            name="color"
+                            placeholder="e.g. Black, Blue, Silver">
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- LOCATION + DATE -->
+
+                <div class="form-row">
+
+
+                    <div class="form-group">
+
+                        <label for="location">
+                            Where did you find it?
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="location"
+                            name="location"
+                            placeholder="e.g. College Gate"
+                            required>
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label for="date">
+                            Date Found
+                        </label>
+
+
+                        <input
+                            type="date"
+                            id="date"
+                            name="date"
+                            required>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- IMAGE -->
+
+                <div class="form-group">
+
+                    <label for="itemImage">
+                        Item Image
+                    </label>
+
+
+                    <div class="image-upload">
+
+
+                        <input
+                            type="file"
+                            id="itemImage"
+                            name="image"
+                            accept="image/*"
+                            required>
+
+
+                        <div class="upload-content">
+
+
+                            <div class="upload-icon">
+
+                                <i class="bi bi-image"></i>
+
+                            </div>
+
+
+                            <strong>
+                                Upload item image
+                            </strong>
+
+
+                            <small>
+                                JPG, PNG or WEBP
+                            </small>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- IMAGE PREVIEW -->
+
+                    <div
+                        id="imagePreview"
+                        class="image-preview">
+                    </div>
+
+                </div>
+
+
+
+                <!-- CONTACT INFORMATION -->
+
+                <div class="section-divider">
+
+                    <span>
+                        CONTACT INFORMATION
+                    </span>
+
+                </div>
+
+
+
+                <!-- NAME + PHONE -->
+
+                <div class="form-row">
+
+
+                    <div class="form-group">
+
+                        <label for="name">
+                            Full Name
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="contact_name"
+                            placeholder="Enter your name"
+                            required>
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label for="phone">
+                            Phone Number
+                        </label>
+
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter phone number"
+                            required>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter email address"
+                        required>
+
+                </div>
+
+
+
+                <!-- ADDITIONAL INFORMATION -->
+
+                <div class="form-group">
+
+                    <label for="message">
+                        Additional Information
+                    </label>
+
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        placeholder="Any additional information that may help the owner..."></textarea>
+
+                </div>
+
+
+
+                <!-- INFORMATION BOX -->
+
+                <div class="info-box">
+
+                    <i class="bi bi-info-circle"></i>
+
+
+                    <p>
+
+                        Please provide accurate information about
+                        where and when you found the item. This can
+                        help the owner identify it more easily.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- SUBMIT BUTTON -->
+
+                <button
+                    type="submit"
+                    class="report-btn">
+
+                    <i class="bi bi-box-arrow-up"></i>
+
+                    Report Found Item
+
+                </button>
+
+
+            </form>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer>
+
+    <div class="footer-container">
+
+
+        <div class="footer-logo">
+
+            <div class="logo-icon">
+                F
+            </div>
+
+
+            <span>
+                FindFusion
+            </span>
+
+        </div>
+
+
+        <p>
+
+            © 2026 FindFusion |
+            Multimodal AI-Based Lost-and-Found Matching
+
+        </p>
+
+
+    </div>
+
+</footer>
+
+
+
+<!-- Bootstrap JS -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+
+<!-- Report Found JS -->
+
+<script
+    src="{% static 'js/report-found.js' %}">
+</script>
+
+
+</body>
+
+</html>
